@@ -80,13 +80,12 @@ def solve(data):
  return'\n'.join(out)+'\n' if out else''
 def main():
  ind=os.environ.get('MAKEFUN_INPUT_DIR','/input')
- outd=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
  try:names=[f for f in os.listdir(ind) if f.endswith('.in')]
  except OSError:names=[]
  if names:
   for f in names:
    data=list(map(int,open(os.path.join(ind,f)).read().split()))
-   open(os.path.join(outd,f[:-3]+'.out'),'w').write(solve(data))
+   open(os.path.join(os.environ.get('MAKEFUN_OUTPUT_DIR','/output'),f[:-3]+'.out'),'w').write(solve(data))
  else:
   sys.stdout.write(solve(list(map(int,sys.stdin.read().split()))))
 if __name__=='__main__':main()
