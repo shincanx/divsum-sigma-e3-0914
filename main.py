@@ -85,7 +85,7 @@ def main():
  if names and 'MAKEFUN_OUTPUT_DIR' in os.environ:
   for f in names:
    data=list(map(int,open(os.path.join(ind,f)).read().split()))
-   open(os.path.join(os.environ['MAKEFUN_OUTPUT_DIR'],f[:-3]+'.out'),'w').write(solve(data))
+   open(os.path.join(os.environ['MAKEFUN_OUTPUT_DIR'],os.path.splitext(os.path.basename(f))[0]+'.out'),'w').write(solve(data))
  else:
   sys.stdout.write(solve(list(map(int,sys.stdin.read().split()))))
 if __name__=='__main__':main()
